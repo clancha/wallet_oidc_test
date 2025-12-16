@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Bienvenido</h1>
+  <p>Esta es la RP (wallet online). La autenticación la delegamos en un IdP OIDC
+  que, internamente, usará WebAuthn.</p>
+  {% if not user %}
+    <p><a class="btn" href="{{ url_for('main.login') }}">Iniciar sesión</a></p>
+  {% else %}
+    <p><a class="btn" href="{{ url_for('main.dashboard') }}">Ir al panel</a></p>
+  {% endif %}
+{% endblock %}

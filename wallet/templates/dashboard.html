@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Panel</h1>
+  <p>Has iniciado sesión como <strong>{{ user.name or user.email or user.sub }}</strong>.</p>
+  <section class="grid">
+    <article class="card">
+      <h3>Claims</h3>
+      <pre id="claims-box" style="white-space:pre-wrap;word-break:break-word;">
+{{ user | tojson(indent=2) }}
+      </pre>
+    </article>
+    <article class="card">
+      <h3>Notas</h3>
+      <p>Más adelante, aqui aparecerán los atributos..</p>
+    </article>
+  </section>
+{% endblock %}

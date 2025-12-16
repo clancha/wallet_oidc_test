@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Iniciar sesión</h1>
+  <div class="cards">
+    <div class="card">
+      <h2>OpenID Connect</h2>
+      <p>Te redirigiremos al IdP para autenticarte.</p>
+      <button id="btn-oidc" type="button">Entrar con OIDC</button>
+      <p class="hint">Issuer: <code>{{ config.OIDC_ISSUER }}</code></p>
+    </div>
+
+    <div class="card">
+      <h2>Información</h2>
+      <p>La wallet no maneja WebAuthn, solo OpenId. El IdP lo usa por debajo durante el login.</p>
+    </div>
+  </div>
+{% endblock %}
